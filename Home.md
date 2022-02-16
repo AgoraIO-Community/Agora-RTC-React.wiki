@@ -11,31 +11,27 @@ npm install agora-rtc-react
 
 ## Usage
 ```tsx
-import React from 'react'
-import { createChannel, createClient, RtmMessage } from 'agora-rtm-react'
+import React from "react";
+import { AgoraVideoPlayer, createClient, createMicrophoneAndCameraTracks } from "agora-rtc-react";
 
-const useClient = createClient('<Agora App ID>');
-const useChannel = createChannel('channelName')
+const config = {mode: "rtc", codec: "vp8"}
+
+const useClient = createClient(config);
+const useMicrophoneAndCameraTracks = createMicrophoneAndCameraTracks();
 
 const App = () => {
   const client = useClient();
-  const testChannel = useChannel(client)
+  const { ready, tracks } = useMicrophoneAndCameraTracks();
 
-  const login = async () => {
-    await client.login({ uid: 'userId' })
-    await testChannel.join()
-  }
-  
-  const sendMsg = async (text: string) => {
-    const message = client.createMessage({ text, messageType: 'TEXT' })
-    await testChannel.sendMessage(message)
-  }
-...
+  return (
+    ready && <AgoraVideoPlayer videoTrack={tracks[1]} style={{height: '100%', width: '100%'}} />
+  )
 }
+
 ``` 
 
 ## Example
-A chat example using the wrapper can be found [here](https://github.com/AgoraIO-Community/agora-rtm-react/wiki/Example).
+A full videocall example using the wrapper can be found [here](https://github.com/AgoraIO-Community/agora-rtc-react/wiki/Example).
 
 ## Reference 
-You can view the methods in the wrapper [here](https://github.com/AgoraIO-Community/agora-rtm-react/wiki/API).
+You can view the methods in the wrapper [here](https://github.com/AgoraIO-Community/agora-rtc-react/wiki/API).
